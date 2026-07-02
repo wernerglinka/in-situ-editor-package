@@ -1,14 +1,20 @@
 ---
 layout: admin.njk
 bodyClass: 'admin'
-navigation:
-  navLabel: 'Admin'
-  navIndex: 6
+# Deliberately unlisted: no `navigation` block (no menu entry), `private`
+# (keeps the page out of the sitemap), and `seo.noIndex` (the robots
+# directive when the SEO plugin processes the page; admin.njk also hardcodes
+# a noindex meta for builds where the plugin skips it). The admin is reached
+# by typing its URL, never by a link, listing, or search engine. To rotate
+# the URL, rename this page's directory (src/admin/ -> src/<anything>/);
+# nothing else references the path. See docs/security-model.md.
+private: true
 seo:
   title: Admin – Create Blog Post
   description: 'In-site editor with Chrome built-in AI.'
   socialImage: '/assets/images/metalsmith2025-starter-social.png'
   canonicalOverwrite: ''
+  noIndex: true
 ---
 
 <h1>Create Blog Post</h1>
@@ -18,7 +24,13 @@ seo:
   <button type="button" id="admin-signin-prompt-btn" class="button">Sign in</button>
 </div>
 
-<div class="admin-only" style="display: none">
+<!-- The editor lives inside an inert <template>: browsers neither render nor
+     execute its content, so a signed-out visitor's page contains a working
+     sign-in form and a dormant blueprint, nothing running. The reveal script
+     in admin.njk moves the content into the DOM and boots the editor modules
+     only once a session exists (or the localhost dev flag is set). -->
+<template id="admin-editor-template">
+<div class="admin-only">
   <div class="editor-container">
     <div class="editor-toolbar">
       <button
@@ -499,3 +511,4 @@ seo:
     <textarea id="markdown-editor-host"></textarea>
   </div>
 </dialog>
+</template>
