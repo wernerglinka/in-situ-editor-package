@@ -215,18 +215,39 @@ is localhost-only — it never happens on the deployed site.
 ## Editing on the page
 
 In the rendered view you can edit a section's text straight on the page —
-this is the editor's default face for an existing sections page. Hover a
-title, lead-in, subtitle, image caption, or call-to-action button label and it
-highlights; click to place the cursor, type, and click away (or press Enter) to
-commit. This works for slider slides too, and clicking a button in the preview
-edits its label rather than following the link. The change flows to the matching form field, so the two stay in step
-and it saves like any other edit. Prose is Markdown, so clicking a prose block
-opens the Markdown editor overlay rather than editing in place.
+this is the editor's default face for an existing sections page. Hover a piece
+of text and it highlights; click to place the cursor, type, and click away (or
+press Enter) to commit. Clicking a button in the preview edits its label
+rather than following the link. The change flows to the matching form field,
+so the two stay in step and it saves like any other edit. Prose is Markdown,
+so clicking a prose block opens the Markdown editor overlay rather than
+editing in place.
 
-This edits text that is already there; adding a field that's currently empty, or
-anything structural (adding, reordering, or removing sections, choosing images),
-is done in **Page setup**. A structural change takes the moment the
-preview needs to re-render; a text tweak shows as you type.
+This reaches inside repeating content too: a slider's or hero slider's
+slides, stat values and labels, step and timeline entries, flip cards (front
+and back), and a testimonial's quotee all edit in place, each piece flowing
+back to its own form field. Sections that pull their items from the site's
+shared data files (blurbs, pricing tables, logo lists, accordions) show that
+data read-only — those lists live outside the page, so the page editor can't
+change them.
+
+Images edit in place too: click an image on the page and its file picker
+opens — pick the replacement and the page re-renders with it. This works for
+images inside slides and cards as well as a section's own image.
+
+Two fields that hold exactly the same text are left alone rather than
+guessed at: if a title and a subtitle both say "Welcome", neither edits in
+place until they differ (the same applies to two fields using the identical
+image file). Edit one of them in **Page setup** first and both become
+clickable.
+
+This edits what is already there; adding a field that's currently empty, or
+anything structural (adding, reordering, or removing sections), is done in
+**Page setup**. You don't have to go looking for the right form: hover any
+section on the page and a **⚙ Section settings** button appears at its top
+right — click it and Page setup opens with that section's card expanded and
+scrolled into view. A structural change takes the moment the preview needs
+to re-render; a text tweak shows as you type.
 
 ## The Markdown editor
 
@@ -245,7 +266,8 @@ draft or publish as usual.
 
 ## Images
 
-Pick an image with the **Choose image** button on an Image section.
+Pick an image with the **Choose image** button on an image field in
+**Page setup**, or just click the image on the rendered page.
 The file can come from anywhere — your desktop, downloads, wherever. The
 editor stores a copy in your browser and, on publish, commits it to the
 site alongside the post at `src/assets/images/blog/<slug>/<filename>`.
